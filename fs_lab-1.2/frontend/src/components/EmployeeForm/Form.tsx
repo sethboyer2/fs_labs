@@ -2,14 +2,19 @@ import "./Form.css";
 import type { Employee } from "../../../../shared/types/employees.ts";
 import { employeeService } from "../../services/employeeService.ts";
 import { useFormInput } from "../../hooks/useFormInput.ts";
-
-
+import { useAuth } from "@clerk/react";
+import {
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from "@clerk/react";
 
 interface EmployeeFormProps {
   onEmployeeCreated: () => void;
 }
 
-
+const {getToken} = useAuth
 function EmployeeForm({ onEmployeeCreated }: EmployeeFormProps) {
   const department = useFormInput()
   const firstName = useFormInput()
@@ -34,8 +39,21 @@ function EmployeeForm({ onEmployeeCreated }: EmployeeFormProps) {
 
   return (
     <>
-    
+    <Show when="signed-out">
+      <SignInButton mode="modal">
+        <button>Log In</button>
+      </SignInButton>
+
+      <SignUpButton mode="modal">
+        <button>Register</button>
+      </SignUpButton>
+    </Show>
+    <Show when="signed-in">
+      <UserButton />
     <form id="employeeForm" onSubmit={handleSubmission}>
+
+
+    
       <label>
         Employee First Name:
         <input id="firstNameBox" type="text" name="employeeFirstName" value={firstName.formValue} onChange={(event) => firstName.updateValue(event.target.value)}/>
@@ -65,6 +83,7 @@ function EmployeeForm({ onEmployeeCreated }: EmployeeFormProps) {
         Submit
       </button>
     </form>
+    </Show>
     </>
   );
 }

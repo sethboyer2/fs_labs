@@ -20,10 +20,10 @@ export const employeeRepository = {
         return readJson<Employee[]>(response)
     },
 
-    async add(input: Employee): Promise<Employee> {
+    async add(input: Employee, token: string): Promise<Employee> {
         const response = await fetch (endpoint, {
             method:"POST",
-            headers: {"Content-Type": "application/json"
+            headers: {"Content-Type": "application/json", "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify(input)
         })

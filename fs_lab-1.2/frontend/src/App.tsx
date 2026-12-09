@@ -6,34 +6,46 @@ import Header from './components/Header/Header'
 import EmployeeForm from './components/EmployeeForm/Form'
 import { employeeService } from './services/employeeService'
 import type { Department } from '../../shared/types/department'
-
-
+import { SignInButton } from '@clerk/react'
+import { Show } from '@clerk/react'
+import { UserButton } from '@clerk/react'
 function App() {
   // init state as an empty array
   const [departments, setDepartments] = useState<Department[]>([])
-  
+
   // call getDepartments to get departments, set departments to the returned departments array
   async function loadDepartments() {
     const data = await employeeService.getDepartments()
     setDepartments(data)
   }
   // use useEffect to retrieve department data after page renders
- useEffect(() => {
-  void loadDepartments()
- }, [])
+  useEffect(() => {
+    void loadDepartments()
+  }, [])
 
-// pass departmentList departments prop for initial render
-// pass onEmployeeCreated prop to EmployeeForm w/ loadDepartments for callback to update department state
+  // pass departmentList departments prop for initial render
+  // pass onEmployeeCreated prop to EmployeeForm w/ loadDepartments for callback to update department state
 
-// eventually that all culminates to the departmentList call
-// setDepartments to new array, render departmentlist with the current department state
-// dynamically generate employee/department list
+  // eventually that all culminates to the departmentList call
+  // setDepartments to new array, render departmentlist with the current department state
+  // dynamically generate employee/department list
   return (
     <>
-    <Header />
+      <Header />
+      <nav>
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <button>Log In</button>
+          </SignInButton>
+        </Show>
+
+        <Show when="signed-in">
+          <UserButton />
+        </Show>
+      </nav>
       <main>
         <DepartmentList departments={departments} />
-        
+
         <EmployeeForm onEmployeeCreated={loadDepartments} />
       </main>
 
